@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ScaleCreative.ai | Old Navy ad previews</title>
+<style>
+:root{--bg:#fff;--fg:#14171a;--mut:#5b6670;--card:#f5f7f9;--bd:#dde2e7;--ok:#1e8c46;--bad:#c8322a}
+@media(prefers-color-scheme:dark){:root{--bg:#101316;--fg:#eceff2;--mut:#9aa5b0;--card:#1a1f24;--bd:#2c343b}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--fg)}
+.wrap{max-width:1500px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:32px 0 12px}
+.sub{color:var(--mut);margin:0 0 18px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.m{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px}.m b{font-size:24px;display:block}.m span{color:var(--mut);font-size:13px}
+.note{background:var(--card);border:1px solid var(--bd);border-left:4px solid #3b82f6;border-radius:8px;padding:10px 14px;margin:12px 0}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--bd);display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.filters label{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center}
+select{font:inherit;padding:5px 8px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg)}
+.count{margin-left:auto;color:var(--mut);font-size:13px}
+.card{border:1px solid var(--bd);border-radius:12px;background:var(--card);padding:12px;margin:0 0 14px}
+.head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin-bottom:10px}
+.head .t{font-weight:700;font-size:17px}.head .cw{color:var(--mut)}.head .pr{font-weight:600}.head a{color:#3b82f6;margin-left:auto;text-decoration:none}.head a:hover{text-decoration:underline}
+.num{color:var(--mut);font-size:12px}
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:10px}
+
+.tile{position:relative;background:var(--bg);border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.tile img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;cursor:zoom-in;background:#e8ecef}
+.tile.orig img{object-fit:contain;background:#fff}
+.cap{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;font-size:12.5px;font-weight:600;gap:6px}
+.b{font-size:11px;color:#fff;border-radius:4px;padding:2px 7px;font-weight:700}.b.p{background:var(--ok)}.b.f{background:var(--bad)}
+.tile.dim{opacity:.25}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column;gap:10px;padding:16px}
+#lb.on{display:flex}#lb img{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:6px}#lb .lc{color:#fff;font-size:15px}
+#lb button{position:absolute;top:14px;right:18px;font-size:28px;background:none;border:0;color:#fff;cursor:pointer}
+.nav{position:absolute;top:50%;font-size:34px!important;transform:translateY(-50%)}#lb .prev{left:14px;right:auto}
+
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;font-size:13px;padding:5px 10px;border-radius:6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:#3b82f6}.btn.pri{background:#1e8c46;border-color:#1e8c46;color:#fff}
+.appc{font-weight:700;font-size:14px}
+.tile.appr{border:2px solid var(--ok);box-shadow:0 0 0 2px rgba(30,140,70,.25)}
+.tile.appr .chk{display:flex}
+.chk{display:none;position:absolute;top:6px;left:6px;width:26px;height:26px;border-radius:50%;background:var(--ok);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:16px;pointer-events:none}
+.ap{font:inherit;font-size:12px;font-weight:700;padding:2px 8px;border-radius:5px;border:1px solid var(--ok);background:transparent;color:var(--ok);cursor:pointer}
+.tile.appr .ap{background:var(--ok);color:#fff}
+.cap .r{display:flex;gap:5px;align-items:center}
+.bulk{margin-left:auto;display:flex;gap:6px;align-items:center}.head a{margin-left:8px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:8px 14px;border-radius:8px;font-size:13px;z-index:80;display:none}
+#lb .lap{font:inherit;font-size:15px;font-weight:700;padding:8px 18px;border-radius:8px;border:2px solid #2fb85f;background:transparent;color:#2fb85f;cursor:pointer;position:static}
+#lb .lap.on{background:#1e8c46;color:#fff;border-color:#1e8c46}
+
+.tile video{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;cursor:zoom-in;background:#111}
+.tile img{object-fit:contain}
+.b.n{background:#3b6fb6}.b.m{background:#7a4fb0}
+.cp{padding:0 8px 8px;font-size:12px;color:var(--mut);line-height:1.35}
+.tile.miss{display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;min-height:200px;color:var(--mut);border-style:dashed}
+.brand{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700;margin:0 0 6px}
+.foot{margin-top:36px;color:var(--mut);font-size:12.5px}
+#lb video{max-width:96vw;max-height:84vh;border-radius:6px;display:none}
+#lb.vid video{display:block}#lb.vid img{display:none}
+</style></head><body><div class="wrap">
+<p class="brand">ScaleCreative.ai</p>
+<h1>Old Navy ad previews by product</h1>
+<p class="sub">Each product starts with the product shot, or the reference images, that the ads were made from. The ads and videos sit next to it.</p>
+<div class="metrics">
+<div class="m"><b>5</b><span>Products</span></div>
+<div class="m"><b>24</b><span>Display ads (Awareness and Consideration)</span></div>
+<div class="m"><b>11</b><span>Videos</span></div>
+<div class="m"><b>12</b><span>Product shots and reference images</span></div></div>
+<div class="note"><b>Display ads show the Awareness and Consideration stages only.</b> Conversion stage ads are left out. Each of the three Section A products also has its Meta video and its Google Performance Max display assets and videos.</div>
+<div class="note"><b>Approvals are saved in this browser only.</b> Use Export approved (CSV) to share them.</div>
+<div class="filters">
+<label>Section <select id="fc"><option value="all">Both sections</option><option value="a">A: Display ads and videos</option><option value="b">B: Video ads</option></select></label>
+<label>Variant <select id="fp"><option value="all">All variants</option></select></label>
+<label>Type <select id="ft"><option value="all">Images and videos</option><option value="img">Images</option><option value="vid">Videos</option></select></label>
+<label>Status <select id="fq"><option value="all">All</option><option value="approved">Approved</option><option value="notapproved">Not approved</option></select></label>
+<span class="appc" id="appc"></span>
+<span class="tools"><button class="btn pri" id="exp">Export approved (CSV)</button><button class="btn" id="cpy">Copy list</button></span>
+<span class="count" id="cnt"></span></div>
+<div id="root"></div>
+<p class="foot">Concept previews made with ScaleCreative.ai from Old Navy's public product pages and the reference images shown. These are not ads Old Navy is running, and they were not made for or approved by Old Navy.</p></div>
+<div class="toast" id="toast"></div>
+<div id="lb"><button class="x" aria-label="Close">&times;</button><button class="nav prev" aria-label="Previous">&lsaquo;</button><button class="nav next" style="right:14px" aria-label="Next">&rsaquo;</button><img alt=""><video controls playsinline></video><div class="lc"></div><button class="lap" id="lap" style="display:none">Approve</button></div>
+<script>
+var VARIANTS=["Meta static: Awareness", "Meta static: Consideration", "Meta video", "PMax display: Awareness 1:1", "PMax display: Awareness 1.91:1", "PMax display: Awareness 16:9", "PMax display: Consideration 1:1", "PMax display: Consideration 1.91:1", "PMax display: Consideration 16:9", "PMax video 16:9", "PMax video 1:1", "Video 9:16", "Video 16:9 PMax"];
+var DATA=[{"c": "a", "n": 1, "t": "Dynamic Fleece 4.0 Zip Hoodie", "cw": "", "pr": "59.99", "ty": "Meta and Google PMax", "u": "", "h": "p1", "o": [{"u": "a/p1_orig.jpg", "l": "Product shot"}], "p": [{"u": "a/p1_tof.jpg", "n": "Meta static: Awareness", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Primary text: Fleece hoodie with a full zip and an adjustable hood. Headline: Dynamic Fleece 4.0 Zip Hoodie. Button: Learn more.", "po": ""}, {"u": "a/p1_mof.jpg", "n": "Meta static: Consideration", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Primary text: Fleece hoodie with a full zip and an adjustable hood. Headline: Dynamic Fleece 4.0 Zip Hoodie. Description: Soft stretch fleece. Button: Shop now.", "po": ""}, {"u": "a/p1_meta_video.mp4", "n": "Meta video", "q": "Video", "ok": true, "v": true, "cl": "A", "why": "", "cp": "9:16 Reels video, 12 s.", "po": "a/p1_meta_video.jpg"}, {"u": "a/p1_pmax_tof_1x1.jpg", "n": "PMax display: Awareness 1:1", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1:1.", "po": ""}, {"u": "a/p1_pmax_tof_1200x628.jpg", "n": "PMax display: Awareness 1.91:1", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1.91:1.", "po": ""}, {"u": "a/p1_pmax_tof_16x9.jpg", "n": "PMax display: Awareness 16:9", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 16:9.", "po": ""}, {"u": "a/p1_pmax_mof_1x1.jpg", "n": "PMax display: Consideration 1:1", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1:1.", "po": ""}, {"u": "a/p1_pmax_mof_1200x628.jpg", "n": "PMax display: Consideration 1.91:1", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1.91:1.", "po": ""}, {"u": "a/p1_pmax_mof_16x9.jpg", "n": "PMax display: Consideration 16:9", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 16:9.", "po": ""}, {"u": "a/p1_pmax_video_16x9.mp4", "n": "PMax video 16:9", "q": "Video", "ok": true, "v": true, "cl": "A", "why": "", "cp": "Google Performance Max video, 16:9, 8 s.", "po": "a/p1_pmax_video_16x9.jpg"}, {"u": "a/p1_pmax_video_1x1.mp4", "n": "PMax video 1:1", "q": "Video", "ok": true, "v": true, "cl": "A", "why": "", "cp": "Google Performance Max video, 1:1, 8 s.", "po": "a/p1_pmax_video_1x1.jpg"}], "cl": "A"}, {"c": "a", "n": 2, "t": "Pique Polo for Men", "cw": "", "pr": "19.99", "ty": "Meta and Google PMax", "u": "", "h": "p2", "o": [{"u": "a/p2_orig.jpg", "l": "Product shot"}], "p": [{"u": "a/p2_tof.jpg", "n": "Meta static: Awareness", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Primary text: Short-sleeve pique polo with a two-button placket. Headline: Pique Polo for Men. Button: Learn more.", "po": ""}, {"u": "a/p2_mof.jpg", "n": "Meta static: Consideration", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Primary text: Short-sleeve pique polo with a two-button placket. Headline: Pique Polo for Men. Description: Classic pique knit. Button: Shop now.", "po": ""}, {"u": "a/p2_meta_video.mp4", "n": "Meta video", "q": "Video", "ok": true, "v": true, "cl": "A", "why": "", "cp": "9:16 Reels video, 12 s.", "po": "a/p2_meta_video.jpg"}, {"u": "a/p2_pmax_tof_1x1.jpg", "n": "PMax display: Awareness 1:1", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1:1.", "po": ""}, {"u": "a/p2_pmax_tof_1200x628.jpg", "n": "PMax display: Awareness 1.91:1", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1.91:1.", "po": ""}, {"u": "a/p2_pmax_tof_16x9.jpg", "n": "PMax display: Awareness 16:9", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 16:9.", "po": ""}, {"u": "a/p2_pmax_mof_1x1.jpg", "n": "PMax display: Consideration 1:1", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1:1.", "po": ""}, {"u": "a/p2_pmax_mof_1200x628.jpg", "n": "PMax display: Consideration 1.91:1", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1.91:1.", "po": ""}, {"u": "a/p2_pmax_mof_16x9.jpg", "n": "PMax display: Consideration 16:9", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 16:9.", "po": ""}, {"u": "a/p2_pmax_video_16x9.mp4", "n": "PMax video 16:9", "q": "Video", "ok": true, "v": true, "cl": "A", "why": "", "cp": "Google Performance Max video, 16:9, 8 s.", "po": "a/p2_pmax_video_16x9.jpg"}, {"u": "a/p2_pmax_video_1x1.mp4", "n": "PMax video 1:1", "q": "Video", "ok": true, "v": true, "cl": "A", "why": "", "cp": "Google Performance Max video, 1:1, 8 s.", "po": "a/p2_pmax_video_1x1.jpg"}], "cl": "A"}, {"c": "a", "n": 3, "t": "Lightweight Jersey-Knit Joggers", "cw": "", "pr": "29.99", "ty": "Meta and Google PMax", "u": "", "h": "p3", "o": [{"u": "a/p3_orig.jpg", "l": "Product shot"}], "p": [{"u": "a/p3_tof.jpg", "n": "Meta static: Awareness", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Primary text: Jersey-knit joggers with a drawstring waist and ribbed cuffs. Headline: Lightweight Jersey-Knit Joggers. Button: Learn more.", "po": ""}, {"u": "a/p3_mof.jpg", "n": "Meta static: Consideration", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Primary text: Jersey-knit joggers with a drawstring waist and ribbed cuffs. Headline: Lightweight Jersey-Knit Joggers. Description: Soft jersey knit. Button: Shop now.", "po": ""}, {"u": "a/p3_meta_video.mp4", "n": "Meta video", "q": "Video", "ok": true, "v": true, "cl": "A", "why": "", "cp": "9:16 Reels video, 12 s.", "po": "a/p3_meta_video.jpg"}, {"u": "a/p3_pmax_tof_1x1.jpg", "n": "PMax display: Awareness 1:1", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1:1.", "po": ""}, {"u": "a/p3_pmax_tof_1200x628.jpg", "n": "PMax display: Awareness 1.91:1", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1.91:1.", "po": ""}, {"u": "a/p3_pmax_tof_16x9.jpg", "n": "PMax display: Awareness 16:9", "q": "Awareness", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 16:9.", "po": ""}, {"u": "a/p3_pmax_mof_1x1.jpg", "n": "PMax display: Consideration 1:1", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1:1.", "po": ""}, {"u": "a/p3_pmax_mof_1200x628.jpg", "n": "PMax display: Consideration 1.91:1", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 1.91:1.", "po": ""}, {"u": "a/p3_pmax_mof_16x9.jpg", "n": "PMax display: Consideration 16:9", "q": "Consideration", "ok": true, "v": false, "cl": "A", "why": "", "cp": "Google Performance Max display asset, 16:9.", "po": ""}, {"u": "a/p3_pmax_video_16x9.mp4", "n": "PMax video 16:9", "q": "Video", "ok": true, "v": true, "cl": "A", "why": "", "cp": "Google Performance Max video, 16:9, 8 s.", "po": "a/p3_pmax_video_16x9.jpg"}, {"u": "a/p3_pmax_video_1x1.mp4", "n": "PMax video 1:1", "q": "Video", "ok": true, "v": true, "cl": "A", "why": "", "cp": "Google Performance Max video, 1:1, 8 s.", "po": "a/p3_pmax_video_1x1.jpg"}], "cl": "A"}, {"c": "b", "n": 4, "t": "Old Navy Shearling Flight Jacket", "cw": "", "pr": "", "ty": "2 videos and 6 reference images", "u": "", "h": "shearling", "cl": "B", "p": [{"u": "a/shearling_video.mp4", "n": "Video 9:16", "q": "Video", "ok": true, "v": true, "cl": "B", "why": "", "cp": "9:16 video, 12 s.", "po": "a/shearling_video.jpg"}, {"u": "a/shearling_pmax_16x9.mp4", "n": "Video 16:9 PMax", "q": "Video", "ok": true, "v": true, "cl": "B", "why": "", "cp": "16:9 PMax video, 12 s.", "po": "a/shearling_pmax_16x9.jpg"}], "o": [{"u": "a/shearling_ref1.jpg", "l": "Reference image 1"}, {"u": "a/shearling_ref2.jpg", "l": "Reference image 2"}, {"u": "a/shearling_ref3.jpg", "l": "Reference image 3"}, {"u": "a/shearling_ref4.jpg", "l": "Reference image 4"}, {"u": "a/shearling_ref5.jpg", "l": "Reference image 5"}, {"u": "a/shearling_ref6.jpg", "l": "Reference image 6"}]}, {"c": "b", "n": 5, "t": "Old Navy Scoop Back", "cw": "", "pr": "", "ty": "1 video and 3 reference images", "u": "", "h": "scoopback", "cl": "B", "p": [], "o": [{"u": "a/scoopback_ref1.jpg", "l": "Reference image 1"}, {"u": "a/scoopback_ref2.jpg", "l": "Reference image 2"}, {"u": "a/scoopback_ref3.jpg", "l": "Reference image 3"}], "miss": "Video: file not yet added to this page"}];
+var TOTAL=35,SKEY='scalecreative-oldnavy-approvals-1201';
+var AP={};try{AP=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){AP={}}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify(AP))}catch(e){}}
+function find(h){for(var k=0;k<DATA.length;k++)if(DATA[k].h===h)return DATA[k]}
+function key(h,i){return h+'|'+find(h).p[i].n}
+function isA(h,i){return !!AP[key(h,i)]}
+function setA(h,i,v){if(v)AP[key(h,i)]=1;else delete AP[key(h,i)];}
+function nApproved(){var n=0;DATA.forEach(function(d){for(var i=0;i<d.p.length;i++)if(isA(d.h,i))n++});return n}
+var fc=document.getElementById('fc'),fp=document.getElementById('fp'),ft=document.getElementById('ft'),fq=document.getElementById('fq'),root=document.getElementById('root'),cnt=document.getElementById('cnt'),appc=document.getElementById('appc');
+VARIANTS.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p;fp.appendChild(o)});
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ok(d,i,q){var x=d.p[i];if(q==='all')return true;if(q==='pass')return x.ok;if(q==='fail')return !x.ok;if(q==='approved')return isA(d.h,i);return !isA(d.h,i)}
+function tok(x,t){return t==='all'||(t==='vid')===!!x.v}
+function render(){
+ var c=fc.value,p=fp.value,t=ft.value,q=fq.value,shown=0,imgs=0,html='';
+ [['a','Section A: Display ads and videos'],['b','Section B: Video ads and reference images']].forEach(function(sec){
+  if(c!=='all'&&c!==sec[0])return;
+  var items=DATA.filter(function(d){return d.c===sec[0]}).filter(function(d){
+   return (d.miss&&p==='all'&&t!=='img'&&q==='all')||d.p.some(function(x,i){return(p==='all'||x.n===p)&&tok(x,t)&&ok(d,i,q)})});
+  if(!items.length)return;
+  html+='<h2>'+sec[1]+' ('+items.length+')</h2>';
+  items.forEach(function(d){shown++;
+   html+='<div class="card" data-h="'+esc(d.h)+'"><div class="head"><span class="num">#'+d.n+'</span><span class="t">'+esc(d.t)+'</span>'+(d.cw?'<span class="cw">'+esc(d.cw)+'</span>':'')+''+(d.pr?'<span class="pr">$'+esc(d.pr)+'</span>':'')+'<span class="cw">'+esc(d.ty)+'</span><span class="bulk"><span class="cw pc"></span><button class="btn" data-act="all" data-h="'+esc(d.h)+'">Approve all '+d.p.length+'</button><button class="btn" data-act="clr" data-h="'+esc(d.h)+'">Clear</button></span></div><div class="row">';
+   d.o.forEach(function(o){html+='<div class="tile orig"><img loading="lazy" src="'+esc(o.u)+'" data-cap="'+esc(d.t+' | '+o.l)+'" alt="'+esc(d.t+' '+o.l)+'"><div class="cap"><span>'+esc(o.l)+'</span></div></div>'});
+   d.p.forEach(function(x,i){
+    var vis=(p==='all'||x.n===p)&&tok(x,t)&&ok(d,i,q);
+    html+='<div class="tile'+(vis||(p==='all'&&t==='all'&&q==='all')?'':' dim')+(isA(d.h,i)?' appr':'')+'" data-h="'+esc(d.h)+'" data-i="'+i+'">';
+    if(vis)imgs++;
+    var cap=esc(d.t+' | '+x.n);
+    html+='<span class="chk">&#10003;</span>'+(x.v?'<video muted loop playsinline preload="none" poster="'+esc(x.po)+'" src="'+esc(x.u)+'" data-src="'+esc(x.u)+'" data-m="1" data-h="'+esc(d.h)+'" data-i="'+i+'" data-cap="'+cap+'"></video>':'<img loading="lazy" src="'+esc(x.u)+'" data-m="1" data-h="'+esc(d.h)+'" data-i="'+i+'" data-cap="'+cap+'" alt="'+esc(d.t+' '+x.n)+'">')+'<div class="cap"><span>'+esc(x.n)+'</span><span class="r"><span class="b n">'+esc(x.q)+'</span><button class="ap" data-act="tog" data-h="'+esc(d.h)+'" data-i="'+i+'">'+(isA(d.h,i)?'Approved':'Approve')+'</button></span></div>'+(x.cp?'<div class="cp">'+esc(x.cp)+'</div>':'')+'</div>';
+   });
+   if(d.miss&&p==='all'&&t!=='img'&&q==='all')html+='<div class="tile miss">'+esc(d.miss)+'</div>';
+   html+='</div></div>';
+  });
+ });
+ root.innerHTML=html;cnt.textContent=shown+' products, '+imgs+' matching assets';
+ [].forEach.call(root.querySelectorAll('video'),function(v){v.addEventListener('mouseenter',function(){v.play().catch(function(){})});v.addEventListener('mouseleave',function(){v.pause()})});
+ counts();
+}
+function counts(){
+ appc.textContent=nApproved()+' of '+TOTAL+' approved';
+ [].forEach.call(document.querySelectorAll('.card'),function(card){var h=card.getAttribute('data-h'),d=find(h),n=0;for(var i=0;i<d.p.length;i++)if(isA(h,i))n++;card.querySelector('.pc').textContent=n+'/'+d.p.length;});
+}
+function paintTile(h,i){
+ var t=document.querySelector('.tile[data-h="'+h+'"][data-i="'+i+'"]');if(!t)return;
+ var a=isA(h,i);t.classList.toggle('appr',a);t.querySelector('.ap').textContent=a?'Approved':'Approve';
+}
+function changed(hs){save();var q=fq.value;if(q==='approved'||q==='notapproved'){render()}else{hs.forEach(function(x){paintTile(x[0],x[1])});counts()}lbSync()}
+[fc,fp,ft,fq].forEach(function(e){e.addEventListener('change',render)});
+function media(){return [].slice.call(document.querySelectorAll('#root img, #root video'))}
+root.addEventListener('click',function(e){
+ var t=e.target,act=t.getAttribute&&t.getAttribute('data-act');
+ if(act==='tog'){var h=t.getAttribute('data-h'),i=+t.getAttribute('data-i');setA(h,i,!isA(h,i));changed([[h,i]]);return}
+ if(act==='all'||act==='clr'){var h2=t.getAttribute('data-h'),d=find(h2),hs=[];for(var k=0;k<d.p.length;k++){setA(h2,k,act==='all');hs.push([h2,k])}changed(hs);return}
+ if(t.tagName==='IMG'||t.tagName==='VIDEO'){list=media();openAt(list.indexOf(t))}
+});
+function approvedRows(){var r=[];DATA.forEach(function(d){d.p.forEach(function(x,i){if(isA(d.h,i))r.push({cl:x.cl,h:d.h,t:d.t+(d.cw?' ('+d.cw+')':''),p:x.n,u:x.u,q:x.q})})});return r}
+function csvCell(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function toast(m){var el=document.getElementById('toast');el.textContent=m;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){el.style.display='none'},2200)}
+document.getElementById('exp').onclick=function(){
+ var r=approvedRows();if(!r.length){toast('Nothing approved yet');return}
+ var lines=['collection,handle,title,variant,asset_url,qa'].concat(r.map(function(x){return [x.cl,x.h,x.t,x.p,x.u,x.q].map(csvCell).join(',')}));
+ var b=new Blob([lines.join('\n')+'\n'],{type:'text/csv'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(b);a.download='oldnavy-approved-'+r.length+'.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast('Exported '+r.length+' approved');
+};
+document.getElementById('cpy').onclick=function(){
+ var r=approvedRows();if(!r.length){toast('Nothing approved yet');return}
+ var txt=r.map(function(x){return x.h+'\t'+x.p+'\t'+x.q+'\t'+x.u}).join('\n');
+ function fb(){var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Copied '+r.length+' approved')}catch(e){toast('Copy failed, use Export')}ta.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('Copied '+r.length+' approved')},fb)}else fb();
+};
+var lb=document.getElementById('lb'),lbi=lb.querySelector('img'),lbv=lb.querySelector('video'),lbc=lb.querySelector('.lc'),lap=document.getElementById('lap'),cur=-1,list=[];
+function openAt(i){list=media();cur=i;show()}
+function show(){var im=list[cur];if(!im)return;if(im.tagName==='VIDEO'){lb.classList.add('vid');lbi.removeAttribute('src');lbv.src=im.getAttribute('data-src');lbv.play().catch(function(){})}else{lb.classList.remove('vid');lbv.pause();lbv.removeAttribute('src');lbi.src=im.src}lbc.textContent=im.getAttribute('data-cap');lb.classList.add('on');lbSync()}
+function closeLb(){lb.classList.remove('on');lbv.pause()}
+function lbSync(){var im=list[cur];if(!lb.classList.contains('on')||!im)return;var h=im.getAttribute('data-h');if(!h){lap.style.display='none';return}var i=+im.getAttribute('data-i'),a=isA(h,i);lap.style.display='';lap.classList.toggle('on',a);lap.textContent=a?'Approved (click to undo)':'Approve'}
+function step(d){list=media();cur=(cur+d+list.length)%list.length;show()}
+lap.onclick=function(e){e.stopPropagation();var im=list[cur];if(!im)return;var h=im.getAttribute('data-h');if(!h)return;var i=+im.getAttribute('data-i');setA(h,i,!isA(h,i));var q=fq.value;save();if(q==='approved'||q==='notapproved'){render();list=media();cur=Math.min(cur,list.length-1);lbSync()}else{paintTile(h,i);counts();lbSync()}};
+lb.querySelector('.x').onclick=closeLb;
+lb.querySelector('.prev').onclick=function(e){e.stopPropagation();step(-1)};lb.querySelector('.next').onclick=function(e){e.stopPropagation();step(1)};
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+render();
+</script></body></html>
